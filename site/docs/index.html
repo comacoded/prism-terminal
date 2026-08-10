@@ -170,6 +170,13 @@
       <div class="latest" id="latest">Latest release: <strong id="latest-ver">…</strong></div>
       <p>PRISM updates itself. Install new versions from <strong>Settings → Updates</strong>. Recent releases:</p>
 
+      <h3>0.5.2 <span class="cl-tag">quality of life</span></h3>
+      <ul>
+        <li><strong>Scroll between tabs</strong>: hold <kbd>⌘</kbd> and scroll anywhere to flip through tabs. The modifier is configurable (or off) in Settings → Shortcuts.</li>
+        <li><strong>Esc works immediately</strong> in Settings and mission control — the panel now takes keyboard focus when it opens, so you no longer have to click it first. Stray typing while a panel is open also no longer reaches the shell.</li>
+        <li>Tab-cycling shortcuts display macOS-style as <kbd>⇧⌘[</kbd> / <kbd>⇧⌘]</kbd>.</li>
+      </ul>
+
       <h3>0.5.1 <span class="cl-tag">mac fingers</span></h3>
       <ul>
         <li><strong>macOS text editing</strong> at the prompt: <kbd>⌘⌫</kbd> deletes the line, <kbd>⌘←</kbd>/<kbd>⌘→</kbd> jump to its start and end, <kbd>⌥←</kbd>/<kbd>⌥→</kbd> move by word. PRISM translates them to the readline sequences every shell already binds, so they work in zsh, bash, and full-screen tools alike. On by default; toggle in Settings → Terminal.</li>
@@ -245,7 +252,7 @@
       <h2>Tabs &amp; groups</h2>
       <ul>
         <li><kbd>⌘T</kbd> opens a tab in the current directory. <kbd>⌘W</kbd> closes the focused pane (or the tab if it's the last pane).</li>
-        <li>Switch with <kbd>⇧⌘{</kbd> / <kbd>⇧⌘}</kbd> or jump directly with <kbd>⌘1</kbd> through <kbd>⌘9</kbd>.</li>
+        <li>Switch with <kbd>⇧⌘[</kbd> / <kbd>⇧⌘]</kbd> or jump directly with <kbd>⌘1</kbd> through <kbd>⌘9</kbd>.</li>
         <li><strong>Rename</strong> a tab by double-clicking it (or right-click, Rename). An empty name reverts to the shell-reported title. Names persist.</li>
         <li><strong>Drag</strong> tabs to reorder them. A drop indicator shows the target slot.</li>
       </ul>
@@ -339,7 +346,7 @@
         <tr><td><kbd>⇧⌘W</kbd></td><td>Close the focused split pane</td></tr>
         <tr><td>right-click a pane</td><td>Move pane to a new tab / close it</td></tr>
         <tr><td><kbd>⌘ click</kbd> a path</td><td>Open the file in your editor</td></tr>
-        <tr><td><kbd>⇧⌘{</kbd> / <kbd>⇧⌘}</kbd></td><td>Previous / next tab</td></tr>
+        <tr><td><kbd>⇧⌘[</kbd> / <kbd>⇧⌘]</kbd></td><td>Previous / next tab</td></tr>
         <tr><td><kbd>⌘1</kbd>…<kbd>⌘9</kbd></td><td>Jump to tab by position</td></tr>
         <tr><td><kbd>⌘E</kbd></td><td>Mission control</td></tr>
         <tr><td><kbd>⌘F</kbd></td><td>Find in scrollback</td></tr>
@@ -485,7 +492,7 @@
     if (el && m.version) el.textContent = 'v' + m.version;
   }).catch(() => {
     const el = document.getElementById('latest-ver');
-    if (el) el.textContent = 'v0.5.1';
+    if (el) el.textContent = 'v0.5.2';
   });
 </script>
 </body>

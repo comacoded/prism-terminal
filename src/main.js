@@ -537,7 +537,7 @@ function copyText(text) {
 function activePane() { return activeTab?.active ?? null; }
 
 // --- Settings -----------------------------------------------------------------
-const DEFAULT_SETTINGS = { fontSize: 13.5, tint: 45, opaque: false, scroll: 8, glow: true, ligatures: false, themeColors: false, artPassthrough: true, colorRules: {}, bgMode: 'tint', bgTint: 28, theme: 'prism', cursor: 'bar', blink: true, editor: 'code', custom: [], keys: {}, sendKeys: {}, macKeys: true, font: 'jetbrains', summon: 'ctrl+`', userFonts: [] };
+const DEFAULT_SETTINGS = { fontSize: 13.5, tint: 45, opaque: false, scroll: 8, glow: true, ligatures: false, themeColors: false, artPassthrough: true, colorRules: {}, bgMode: 'tint', bgTint: 28, theme: 'prism', cursor: 'bar', blink: true, editor: 'code', custom: [], keys: {}, sendKeys: {}, macKeys: true, wheelTabs: 'meta', font: 'jetbrains', summon: 'ctrl+`', userFonts: [] };
 // Bundled terminal fonts. Users can add their own: an imported font file
 // (stored in app data, loaded as a FontFace) or any installed system font
 // by family name. Those live in settings.userFonts as
@@ -667,7 +667,9 @@ function comboOf(e) {
   return { mods: mods.join('+'), key };
 }
 const MOD_GLYPH = { ctrl: '⌃', alt: '⌥', shift: '⇧', meta: '⌘' };
-const KEY_GLYPH = { enter: '↵', arrowup: '↑', arrowdown: '↓', arrowleft: '←', arrowright: '→', backspace: '⌫', tab: '⇥', ' ': 'space' };
+// '{'/'}' are stored shifted (what the keypress types) but display unshifted,
+// the way macOS menus write ⇧⌘[ for previous tab.
+const KEY_GLYPH = { enter: '↵', arrowup: '↑', arrowdown: '↓', arrowleft: '←', arrowright: '→', backspace: '⌫', tab: '⇥', ' ': 'space', '{': '[', '}': ']' };
 function fmtCombo(hk) {
   const mods = ['ctrl', 'alt', 'shift', 'meta']
     .filter((m) => hk.mods.split('+').includes(m))
@@ -963,6 +965,24 @@ function renderHotkeys() {
     row.append(l, btn);
     setKeys.appendChild(row);
   }
+  {
+    const row = document.createElement('div');
+    row.className = 'set-key';
+    const l = document.createElement('span');
+    l.textContent = 'Switch tabs by scrolling';
+    const sel = document.createElement('select');
+    sel.id = 'set-wheel-tabs';
+    for (const [value, label] of [['', 'Off'], ['meta', '⌘ scroll'], ['ctrl', '⌃ scroll'], ['meta+shift', '⇧⌘ scroll'], ['ctrl+shift', '⌃⇧ scroll']]) {
+      const o = document.createElement('option');
+      o.value = value;
+      o.textContent = label;
+      sel.appendChild(o);
+    }
+    sel.value = settings.wheelTabs || '';
+    sel.addEventListener('change', () => { settings.wheelTabs = sel.value; applySettings(true); });
+    row.append(l, sel);
+    setKeys.appendChild(row);
+  }
   for (const [keys, label] of FIXED_KEYS) {
     const row = document.createElement('div');
     row.className = 'set-key fixed';
@@ -1079,7 +1099,10 @@ setInterval(() => checkForUpdates(false), 4 * 60 * 60 * 1000); // and every 4h w
 
 function toggleSettings() {
   settingsEl.classList.toggle('hidden');
+  // Take focus off the terminal, or xterm swallows Esc (stopPropagation) and
+  // keeps feeding keystrokes to the shell while the modal is up.
   if (settingsEl.classList.contains('hidden')) activePane()?.term.focus();
+  else settingsEl.querySelector('.settings-modal').focus();
 }
 settingsBtn.addEventListener('mousedown', (e) => { e.preventDefault(); toggleSettings(); });
 // Modal chrome: sidebar nav switches panes, backdrop click closes, search filters nav.
@@ -2615,6 +2638,32 @@ function cycleTab(dir) {
   const idx = Math.max(0, vis.indexOf(activeTab));
   activateTab(vis[(idx + dir + vis.length) % vis.length]);
 }
+// Scrolling with a held modifier cycles tabs (settings.wheelTabs, '' = off).
+// Capture phase beats xterm's own wheel handling; deltas accumulate so one
+// mouse notch or a short trackpad swipe is one tab, not several.
+let wheelTabAcc = 0, wheelTabAt = 0;
+window.addEventListener('wheel', (e) => {
+  if (!ready || !settings.wheelTabs) return;
+  const mods = [];
+  if (e.metaKey) mods.push('meta');
+  if (e.ctrlKey) mods.push('ctrl');
+  if (e.altKey) mods.push('alt');
+  if (e.shiftKey) mods.push('shift');
+  if (mods.join('+') !== settings.wheelTabs) return;
+  // An open overlay owns scrolling (settings panes scroll; ⌘ may be held mid-shortcut).
+  if (!settingsEl.classList.contains('hidden') || !missionEl.classList.contains('hidden')
+    || !paletteEl.classList.contains('hidden')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const now = performance.now();
+  if (now - wheelTabAt > 250) wheelTabAcc = 0; // gap = new gesture, drop stale momentum
+  wheelTabAt = now;
+  wheelTabAcc += e.deltaY + e.deltaX;
+  if (Math.abs(wheelTabAcc) >= 60) {
+    cycleTab(wheelTabAcc > 0 ? 1 : -1);
+    wheelTabAcc = 0;
+  }
+}, { capture: true, passive: false });
 function fitTab(tab) {
   if (tab.paneEl.classList.contains('hidden')) return;
   for (const p of tab.panes) {
@@ -3426,7 +3475,7 @@ function renderMission() {
     missionGrid.appendChild(card);
   }
 }
-function openMission() { renderMission(); missionEl.classList.remove('hidden'); }
+function openMission() { renderMission(); missionEl.classList.remove('hidden'); missionEl.focus(); }
 function closeMission() { missionEl.classList.add('hidden'); activePane()?.term.focus(); }
 function toggleMission() {
   if (missionEl.classList.contains('hidden')) openMission(); else closeMission();

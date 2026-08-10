@@ -1,15 +1,15 @@
 {
-  "version": "0.5.1",
-  "notes": "macOS text editing keys: Cmd+Delete deletes the line, Cmd+Left/Right jump to line start and end, Option+Left/Right move by word. Customizable via [sendKeys] in prism.toml.",
-  "pub_date": "2026-08-03T17:37:28Z",
+  "version": "0.5.2",
+  "notes": "Hold Cmd and scroll to flip through tabs (modifier configurable in Settings > Shortcuts). Esc closes Settings and mission control without clicking first. Tab shortcuts display as Shift+Cmd+[ and ].",
+  "pub_date": "2026-08-10T16:56:56Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVScHYrakMvNUhMNXk2c1g3UjhnYVp3UEtDN3FWMU9sZ3BXRS9QOEVHOFVtOHV3NER5ZWlqZ3ZTb2xwMFN6akdTS2dYMWw1U3lDWXFZdjl4STVUNUlQVmJkRXVDM3hmWkE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg1Nzc4NjIyCWZpbGU6UFJJU00uYXBwLnRhci5negp5cTBWcGlDZDRRVHJMQWxtSGlpUXlJYVlWRzMvVUprc0tQWC9GTlpMKzJBTkFpaER3YzJLK1BSa3ZBLzBDK3NkajNjb0xKcysvSWlFZVgvdVZ5UWZDdz09Cg==",
-      "url": "https://prism-landing-production.up.railway.app/updates/PRISM_0.5.1.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVScHYrakMvNUhMNXhRS0R3TWxBV1NMWXFHbGdQaFk0WGVadVBGbWV3bzZFbGhmbTU1a0Q4eVA4K0xyb1ZET1BNNlNnOWZjbmhXdVVvWjNKUjlGOE1jU1V3UWtyY0JxTmdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg2MzgwOTg3CWZpbGU6UFJJU00uYXBwLnRhci5negpnYTg5cjRYWFpkeHVrcTQxWWVlSkIwcG84ejN3UThGSlRVRGFhdjBGcXBMT1hKNFZEM3BGSi93YWxjMktaaFVYOTd6Q3VGRFlISjRyNkhJTFE0QXNBdz09Cg==",
+      "url": "https://prism-landing-production.up.railway.app/updates/PRISM_0.5.2.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVScHYrakMvNUhMNXk2c1g3UjhnYVp3UEtDN3FWMU9sZ3BXRS9QOEVHOFVtOHV3NER5ZWlqZ3ZTb2xwMFN6akdTS2dYMWw1U3lDWXFZdjl4STVUNUlQVmJkRXVDM3hmWkE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg1Nzc4NjIyCWZpbGU6UFJJU00uYXBwLnRhci5negp5cTBWcGlDZDRRVHJMQWxtSGlpUXlJYVlWRzMvVUprc0tQWC9GTlpMKzJBTkFpaER3YzJLK1BSa3ZBLzBDK3NkajNjb0xKcysvSWlFZVgvdVZ5UWZDdz09Cg==",
-      "url": "https://prism-landing-production.up.railway.app/updates/PRISM_0.5.1.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVScHYrakMvNUhMNXhRS0R3TWxBV1NMWXFHbGdQaFk0WGVadVBGbWV3bzZFbGhmbTU1a0Q4eVA4K0xyb1ZET1BNNlNnOWZjbmhXdVVvWjNKUjlGOE1jU1V3UWtyY0JxTmdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg2MzgwOTg3CWZpbGU6UFJJU00uYXBwLnRhci5negpnYTg5cjRYWFpkeHVrcTQxWWVlSkIwcG84ejN3UThGSlRVRGFhdjBGcXBMT1hKNFZEM3BGSi93YWxjMktaaFVYOTd6Q3VGRFlISjRyNkhJTFE0QXNBdz09Cg==",
+      "url": "https://prism-landing-production.up.railway.app/updates/PRISM_0.5.2.app.tar.gz"
     }
   }
 }

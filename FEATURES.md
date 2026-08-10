@@ -31,7 +31,9 @@ rendering, portable-pty, zsh shell integration injected via ZDOTDIR.
 ## Terminal features
 
 - **Tabs** with native-feel pills in the titlebar (Cmd+T new, Cmd+W close,
-  Cmd+Shift+{ / } to cycle, Cmd+1..9 direct jump).
+  Cmd+Shift+[ / ] to cycle, Cmd+1..9 direct jump, or hold Cmd and scroll to
+  flip through tabs; the scroll modifier is configurable in
+  Settings > Shortcuts, or off).
 - **Split panes and grids.** Cmd+D splits the focused pane right,
   Cmd+Shift+D splits it down; directions mix and nest freely (tmux-style
   trees), so 2x2 grids and asymmetric layouts work, up to six panes per
@@ -240,7 +242,7 @@ unfocused, so foreground work never spams you.
 |---|---|
 | Cmd+T | New tab (inherits current directory) |
 | Cmd+W | Close tab |
-| Cmd+Shift+{ / Cmd+Shift+} | Previous / next tab |
+| Cmd+Shift+[ / Cmd+Shift+] | Previous / next tab |
 | Cmd+1..9 | Jump to tab by position |
 | Cmd+E | Mission control |
 | Cmd+F | Find in scrollback |
@@ -258,6 +260,7 @@ unfocused, so foreground work never spams you.
 | Cmd+0 | Reset text size |
 | Ctrl+` | Summon / dismiss PRISM (global) |
 | Alt+scroll | Fast scroll (20x) |
+| Cmd+scroll | Cycle tabs (modifier configurable in Settings > Shortcuts) |
 | Esc | Close find / palette / mission control |
 
 ## Theming

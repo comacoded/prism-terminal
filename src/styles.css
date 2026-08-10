@@ -326,6 +326,8 @@ body.light .set-text { background: rgba(0,0,0,0.04); }
 /* --- Settings modal (Cmd+,): sidebar + pane, System Settings style ---------- */
 #settings { display: grid; place-items: center; }
 #settings.hidden { display: none; }
+/* Focusable containers (they take focus so Esc reaches the window handler). */
+.settings-modal:focus, #mission:focus { outline: none; }
 .settings-modal {
   font-family: var(--font-ui);
   position: relative;
