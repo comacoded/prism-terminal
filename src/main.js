@@ -1802,6 +1802,29 @@ function hookPathLinks(pane) {
   });
 }
 
+// --- OSC 8 hyperlinks: links a program marks up itself (Claude Code, ls --hyperlink, gh…) ----
+// xterm's built-in handler asks with confirm() and then calls window.open(), neither of which opens
+// anything in the Tauri webview, so a click did nothing. Route them the same way as plain URLs.
+function hookHyperlinks(pane) {
+  pane.term.options.linkHandler = {
+    allowNonHttpProtocols: true, // file:// links are handled below; anything else is ignored
+    activate(_ev, uri) {
+      if (/^https?:\/\//i.test(uri)) { invoke('open_url', { url: uri }); return; }
+      if (/^file:\/\//i.test(uri)) {
+        let path;
+        try { path = decodeURIComponent(new URL(uri).pathname); } catch { return; }
+        const lm = path.match(/^(.*?):(\d+)$/);
+        invoke('open_in_editor', {
+          cwd: pane.cwd || HOME,
+          path: lm ? lm[1] : path,
+          line: lm ? parseInt(lm[2], 10) : null,
+          editor: settings.editor,
+        });
+      }
+    },
+  };
+}
+
 // --- Panes (splits) -----------------------------------------------------------
 async function createPane(tab, startCwd) {
   const el = document.createElement('div');
@@ -1857,6 +1880,7 @@ async function createPane(tab, startCwd) {
   hookPromptMarks(pane);
   hookAppProtocols(tab, pane);
   hookPathLinks(pane);
+  hookHyperlinks(pane);
   hookKitty(pane);
   search.onDidChangeResults(({ resultIndex, resultCount }) => {
     if (pane === activePane() && !findBar.classList.contains('hidden')) {
